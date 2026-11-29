@@ -28,8 +28,10 @@ test("Order Service opens the modal after the footer and restores focus on close
   await expect(trigger).toHaveAttribute("aria-controls", "modal");
   await expect(backdrop).toBeHidden();
   await trigger.click();
-  const dialog = backdrop.getByRole("dialog");
+  const prompt = "Leave your contacts and we will call you back";
+  const dialog = backdrop.getByRole("dialog", { name: prompt, exact: true });
   await expect(dialog).toBeVisible();
+  await expect(dialog.locator("p#modal-title")).toHaveText(prompt);
   await expect(dialog.getByLabel("Name", { exact: true })).toBeFocused();
   await expect(dialog.getByRole("checkbox")).toHaveAttribute("required", "");
   await dialog.getByRole("button", { name: "Close form" }).click();
