@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 112px;
+  height: 112px;
   margin-bottom: 8px;
   border: 1px solid var(--muted);
   border-radius: 4px;

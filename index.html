@@ -28,25 +28,26 @@
             <li><a class="nav-link" href="#portfolio">Portfolio</a></li>
           </ul>
         </nav>
-        <address class="header-contacts"></address>
-        <ul class="contacts-list">
-          <li><a class="contact-link" href="mailto:info@devstudio.com">info@devstudio.com</a></li>
-          <li><a class="contact-link" href="tel:+110001111111">+11 (000) 111-11-11</a></li>
-        </ul>
+        <address class="header-contacts">
+          <ul class="contacts-list">
+            <li><a class="contact-link" href="mailto:info@devstudio.com">info@devstudio.com</a></li>
+            <li><a class="contact-link" href="tel:+110001111111">+11 (000) 111-11-11</a></li>
+          </ul>
+        </address>
       </div>
     </header>
     <main>
       <section id="hero" class="section hero">
         <div class="container">
           <h1 class="hero-title">Effective Solutions for Your Business</h1>
-          <button class="primary-button" type="button" data-open="service-backdrop" aria-haspopup="dialog">
+          <button class="primary-button" type="button" data-open="modal" aria-controls="modal" aria-haspopup="dialog">
             Order Service
           </button>
         </div>
       </section>
       <section id="features" class="section">
         <div class="container">
-          <h2 class="sr-only">Our Features</h2>
+          <h2 class="sr-only">Our features</h2>
           <ul class="feature-list">
             <li class="feature-card">
               <div class="feature-icon">
@@ -405,7 +406,7 @@
         </div>
       </div>
     </footer>
-    <div class="overlay backdrop" id="service-backdrop">
+    <div class="overlay backdrop" id="modal">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button class="close-button" type="button" data-close aria-label="Close form">
           <svg width="8" height="8" fill="currentColor" aria-hidden="true">

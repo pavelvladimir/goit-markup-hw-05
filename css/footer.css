@@ -6,7 +6,7 @@
 
 .footer-content {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   text-align: left;
   flex-flow: row wrap;
 }
@@ -61,7 +61,7 @@
   color: #fff;
   padding-inline: 16px;
   font-size: 12px;
-  line-height: 2;
+  line-height: 1.17;
   letter-spacing: 0.04em;
   box-shadow: 0 4px 4px rgb(0 0 0 / 15%);
   transition: border-color var(--motion);
@@ -69,11 +69,15 @@
 }
 
 .subscription-input::placeholder {
-  color: rgb(255 255 255 / 70%);
+  color: #fff;
 }
 
 .subscription-input:focus {
-  border-color: white;
+  border-color: #31d0aa;
+}
+
+.subscribe-button:is(:hover, :focus-visible) {
+  background-color: #31d0aa;
 }
 
 .subscribe-button {
@@ -89,7 +93,7 @@
 
 .footer-social {
   margin-top: 0;
-  margin-right: 80px;
+  margin-right: auto;
 }
 
 .footer-subscription {
