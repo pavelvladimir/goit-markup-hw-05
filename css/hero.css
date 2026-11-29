@@ -1,0 +1,20 @@
+.hero {
+  --photo: url("../images/hero-desktop.jpg");
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-block: 188px;
+  background:
+    linear-gradient(rgb(46 47 66 / 70%), rgb(46 47 66 / 70%)),
+    var(--photo) center / cover no-repeat;
+  background-color: var(--navy);
+  color: #fff;
+  text-align: center;
+}
+
+.hero-title {
+  max-width: 496px;
+  margin: 0 auto 48px;
+  font-size: 56px;
+  line-height: 1.07143;
+  letter-spacing: 0.02em;
+}

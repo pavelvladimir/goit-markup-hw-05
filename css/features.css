@@ -1,0 +1,35 @@
+.feature-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.feature-card {
+  width: calc((100% - 72px) / 4);
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  margin-bottom: 8px;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--cloud);
+  color: var(--navy);
+}
+
+.feature-title {
+  margin-bottom: 8px;
+  text-align: left;
+  color: var(--navy);
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.feature-copy {
+  font-weight: 400;
+}

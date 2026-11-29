@@ -1,0 +1,84 @@
+.header {
+  border-bottom: 1px solid var(--cornflower);
+  box-shadow:
+    0 2px 1px rgb(46 47 66 / 8%),
+    0 1px 1px rgb(46 47 66 / 16%),
+    0 1px 6px rgb(46 47 66 / 8%);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.header .logo {
+  padding-block: 17px;
+}
+
+.contact-link {
+  display: inline-block;
+  transition: color var(--motion);
+}
+
+.contact-link:is(:hover, :focus-visible) {
+  color: var(--ocean);
+}
+
+.navigation,
+.header-contacts {
+  display: block;
+}
+
+.navigation {
+  margin-left: 76px;
+}
+
+.nav-list {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link {
+  position: relative;
+  display: block;
+  padding-block: 24px;
+  font-weight: 500;
+  color: var(--navy);
+  transition: color var(--motion);
+}
+
+.nav-link:is(.is-active, :hover, :focus-visible) {
+  color: var(--ocean);
+}
+
+.nav-link::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ocean);
+  opacity: 0;
+  transition: opacity var(--motion);
+}
+
+.nav-link.is-active::after {
+  opacity: 1;
+}
+
+.header-contacts {
+  margin-left: auto;
+  font-style: normal;
+}
+
+.contacts-list {
+  display: flex;
+  gap: 40px;
+}
+
+.header-contacts .contact-link {
+  padding-block: 24px;
+}
