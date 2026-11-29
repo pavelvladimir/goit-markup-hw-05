@@ -36,6 +36,36 @@ test("Order Service opens the modal after the footer and restores focus on close
   await expect(backdrop).toBeHidden();
   await expect(trigger).toBeFocused();
 });
+
+test("The close button has a translucent navy border and visible keyboard focus", async ({ page }) => {
+  await page.getByRole("button", { name: "Order Service" }).press("Enter");
+  const dialog = page.getByRole("dialog");
+  const close = dialog.getByRole("button", { name: "Close form" });
+  await expect(dialog.getByLabel("Name", { exact: true })).toBeFocused();
+  await expect(close).toHaveCSS("border-top-color", "rgba(46, 47, 66, 0.4)");
+  await expect(close).toHaveCSS("border-top-style", "solid");
+  await expect(close).toHaveCSS("border-top-width", "1px");
+  await page.keyboard.press("Shift+Tab");
+  await expect(close).toBeFocused();
+  await expect(close).toHaveCSS("background-color", "rgb(64, 75, 191)");
+  await expect(close).toHaveCSS("outline-style", "solid");
+});
+
+test("Keyboard focus highlights the border of each modal text field", async ({ page }) => {
+  await page.getByRole("button", { name: "Order Service" }).press("Enter");
+  const dialog = page.getByRole("dialog");
+  for (const label of ["Name", "Phone", "Email", "Comment"]) {
+    const field = dialog.getByRole("textbox", { name: label, exact: true });
+    await expect(field).toBeFocused();
+    await expect(field).toHaveCSS("outline-style", "none");
+    await expect(field).toHaveCSS("border-top-color", "rgb(77, 90, 229)");
+    await page.keyboard.press("Tab");
+    await expect(field).toHaveCSS("border-top-color", "rgba(46, 47, 66, 0.4)");
+  }
+  await expect(dialog.getByRole("checkbox")).toBeFocused();
+  await expect(dialog.locator(".check-box")).toHaveCSS("outline-style", "solid");
+});
+
 test("Newsletter aligns right and shows the white placeholder and green active states", async ({ page }) => {
   const footer = page.locator(".footer-content");
   const sub = footer.locator(".footer-subscription");

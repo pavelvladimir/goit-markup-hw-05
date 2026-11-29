@@ -69,7 +69,7 @@ img {
   max-width: 100%;
 }
 
-:focus-visible {
+:focus-visible:not(.field-input) {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -192,7 +192,7 @@ img {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid rgb(0 0 0 / 10%);
+  border: 1px solid rgb(46 47 66 / 40%);
   padding: 0;
   color: var(--navy);
   background: var(--cornflower);
